@@ -1,0 +1,37 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: usage-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/telecom_billing?currentSchema=usage}
+    username: ${DB_USER:tbs}
+    password: ${DB_PASSWORD:tbs}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: usage
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    schemas: usage
+    default-schema: usage
+    create-schemas: true
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+tbs:
+  jwt:
+    secret: ${JWT_SECRET:telecom_billing_secret_key_super_secure_2026}
+    expires-in: 7d
+  internal-token: ${INTERNAL_TOKEN:tbs-internal-dev-token}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  security:
+    enabled: true
+    public-paths: []

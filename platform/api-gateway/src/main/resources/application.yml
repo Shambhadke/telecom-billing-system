@@ -1,0 +1,64 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: auth
+          uri: lb://identity-service
+          predicates:
+            - Path=/api/auth/**
+        - id: customers
+          uri: lb://customer-service
+          predicates:
+            - Path=/api/customers/**
+        - id: plans
+          uri: lb://catalog-service
+          predicates:
+            - Path=/api/plans/**
+        - id: usage
+          uri: lb://usage-service
+          predicates:
+            - Path=/api/usage/**
+        - id: billing
+          uri: lb://billing-service
+          predicates:
+            - Path=/api/billing/**
+        - id: invoices
+          uri: lb://billing-service
+          predicates:
+            - Path=/api/invoices/**
+        - id: payments
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+        - id: notifications
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/reports/notifications/**
+        - id: dashboard
+          uri: lb://reporting-service
+          predicates:
+            - Path=/api/reports/dashboard
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+tbs:
+  jwt:
+    secret: ${JWT_SECRET:telecom_billing_secret_key_super_secure_2026}
+    expires-in: ${JWT_EXPIRES_IN:7d}
+  internal-token: ${INTERNAL_TOKEN:tbs-internal-dev-token}
